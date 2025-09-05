@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+
+div {
+  border: 1px blueviolet dashed;
+  margin: 2px;
+}
+
+.flex-filler {
+  display: flex;
+  flex: auto;
+}
