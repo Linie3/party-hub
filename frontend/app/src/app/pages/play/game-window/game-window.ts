@@ -20,19 +20,16 @@ export class GameWindow {
     gameWindowService.gameWindowState.subscribe(value => {
       switch (value.gameWindowState) {
         case GameWindowState.Unloaded:
-          this.hidden = false
           break
         case GameWindowState.Load:
         case GameWindowState.Play:
         case GameWindowState.TestPlay:
-          this.hidden = false
           break
       }
     })
   }
 
   gameWindowService : GameWindowService
-  hidden = true;
   gameId = input.required();
   gameUrl() : string {
     return this.baseUrl + this.gameId();

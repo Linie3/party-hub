@@ -1,4 +1,4 @@
 <div>
-  <app-game-window [gameId]="gameId()"/>
-  <app-game-placeholder/>
+  <app-game-window [hidden]="gameHidden" [gameId]="gameId()"/>
+  <app-game-placeholder [hidden]="placeholderHidden"/>
 </div>

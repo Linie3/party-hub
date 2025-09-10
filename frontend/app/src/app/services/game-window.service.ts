@@ -10,7 +10,11 @@ export enum GameWindowState {
 
 export interface GameWindowStateSwitch {
   gameWindowState : GameWindowState,
-  data ?: Object
+  data ?: GameWindowStateSwitchData
+}
+
+export interface GameWindowStateSwitchData {
+
 }
 
 

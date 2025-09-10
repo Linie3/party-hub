@@ -13,10 +13,10 @@
   <p id="displaying">{{ "Scores: " + JSON.stringify(teamTracker.teams()) }}</p>
   <button type="button" (click)="submit($event);">Increment Score</button>
   <div style="display: flex">
-    <!-- <select type="select" (change)="onNewGameStateSelectChange()" #newGameStateSelect>
-      @for (gameState of Object.values(GameState).slice(0, Object.values(GameState).length / 2); track gameState) {
-        <option value="{{gameState}}">{{gameState}}</option>
+    <select type="select" [(ngModel)]="selectValue" (change)="onSelectChange()">
+      @for (gamePageState of Object.values(GamePageState).slice(0, Object.values(GamePageState).length / 2); track gamePageState) {
+        <option value="{{gamePageState}}">{{gamePageState}}</option>
       }
-    </select> -->
+    </select>
   </div>
 </div>

@@ -9,7 +9,11 @@ export enum GamePlaceholderState {
 
 export interface GamePlaceholderStateSwitch {
   gamePlaceholderState : GamePlaceholderState,
-  data ?: Object
+  data ?: GamePlaceholderStateSwitchData
+}
+
+export interface GamePlaceholderStateSwitchData {
+  text : string
 }
 
 

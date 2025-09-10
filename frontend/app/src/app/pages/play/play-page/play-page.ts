@@ -1,9 +1,10 @@
 import {Component, ElementRef, inject, signal, ViewChild} from '@angular/core';
 import {GameContainer} from "../game-container/game-container";
 import {Teams} from '../../../services/teams';
-import {GamePageStateService} from '../../../services/game-page-state.service';
+import {GamePageState, GamePageStateService} from '../../../services/game-page-state.service';
 import {GameWindowService} from '../../../services/game-window.service';
 import {GamePlaceholderService} from '../../../services/game-placeholder.service';
+import {FormsModule} from '@angular/forms';
 
 export enum State {
 
@@ -11,9 +12,10 @@ export enum State {
 
 @Component({
   selector: 'app-play-page',
-    imports: [
-        GameContainer
-    ],
+  imports: [
+    GameContainer,
+    FormsModule
+  ],
   templateUrl: './play-page.html',
   styleUrl: './play-page.scss',
   providers: [
@@ -30,12 +32,20 @@ export class PlayPage {
     this.teamTracker.setTeams(newTeams)
   }
 
-  constructor() {
+  gamePageStateService : GamePageStateService
 
+  constructor(gamePageStateService : GamePageStateService) {
+    this.gamePageStateService = gamePageStateService
   }
 
   // Debug Options
 
   protected readonly JSON = JSON;
   protected readonly Object = Object;
+  protected readonly GamePageStateService = GamePageStateService;
+  protected readonly GamePageState = GamePageState;
+  selectValue : String = '';
+  onSelectChange() {
+    this.gamePageStateService.gamePageState.next(GamePageState[this.selectValue as keyof typeof GamePageState])
+  };
 }

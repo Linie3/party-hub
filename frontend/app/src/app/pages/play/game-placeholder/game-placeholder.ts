@@ -15,15 +15,14 @@ export class GamePlaceholder {
     gamePlaceholderService.gamePlaceholderState.subscribe(value => {
       switch (value.gamePlaceholderState) {
         case GamePlaceholderState.Hidden:
-          this.hidden = false
           break
         case GamePlaceholderState.Text:
-          this.hidden = false
+          this.text = value.data!.text
           break
       }
     })
   }
 
   gamePlaceholderService : GamePlaceholderService
-  hidden = true;
+  text = 'w4zw4z'
 }
