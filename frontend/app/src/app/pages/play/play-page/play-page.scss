@@ -1,0 +1,22 @@
+#play-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#play-page > * {
+  flex: auto;
+}
+
+#play-page > #ingame-container {
+  display: flex;
+  flex-grow: revert;
+}
+
+#ingame-container > * {
+  flex: auto;
+}
+
+#game-container {
+  min-width: 80%;
+}

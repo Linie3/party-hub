@@ -1,6 +1,4 @@
-import {booleanAttribute, Component, inject, input, signal} from '@angular/core';
-import {SafeHtml, SafeResourceUrl} from '@angular/platform-browser';
-import {DomSanitizer} from '@angular/platform-browser';
+import {Component, effect, input, signal} from '@angular/core';
 import {GamePlaceholder} from '../game-placeholder/game-placeholder';
 import {GameWindow} from '../game-window/game-window';
 
@@ -15,5 +13,5 @@ import {GameWindow} from '../game-window/game-window';
 })
 export class GameContainer {
   gameId = input('');
-  showGame = input(false);
+
 }

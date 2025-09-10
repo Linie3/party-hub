@@ -1,0 +1,22 @@
+<div id="play-page">
+  <div id="ingame-container" style="flex-grow: revert">
+    <div id="scoreboard-container">
+      <p>
+        Scoreboard
+      </p>
+    </div>
+    <app-game-container id="game-container"></app-game-container>
+  </div>
+  <div id="scores-container">
+
+  </div>
+  <p id="displaying">{{ "Scores: " + JSON.stringify(teamTracker.teams()) }}</p>
+  <button type="button" (click)="submit($event);">Increment Score</button>
+  <div style="display: flex">
+    <!-- <select type="select" (change)="onNewGameStateSelectChange()" #newGameStateSelect>
+      @for (gameState of Object.values(GameState).slice(0, Object.values(GameState).length / 2); track gameState) {
+        <option value="{{gameState}}">{{gameState}}</option>
+      }
+    </select> -->
+  </div>
+</div>
