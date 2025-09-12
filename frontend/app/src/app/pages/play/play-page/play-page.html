@@ -1,15 +1,15 @@
 <div id="play-page">
   <div id="ingame-container" style="flex-grow: revert">
-    <div id="scoreboard-container">
-      <p>
-        Scoreboard
-      </p>
-    </div>
+    @if (gamePageStateService.gamePageState.getValue() == GamePageState.Playing) {
+      <app-ingame-scores></app-ingame-scores>
+    } @else {
+      <app-overall-scores></app-overall-scores>
+    }
     <app-game-container id="game-container"></app-game-container>
   </div>
-  <div id="scores-container">
+  <app-team-setup>
 
-  </div>
+  </app-team-setup>
   <p id="displaying">{{ "Scores: " + JSON.stringify(teamTracker.teams()) }}</p>
   <button type="button" (click)="submit($event);">Increment Score</button>
   <div style="display: flex">

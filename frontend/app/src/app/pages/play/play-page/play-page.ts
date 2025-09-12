@@ -5,6 +5,9 @@ import {GamePageState, GamePageStateService} from '../../../services/game-page-s
 import {GameWindowService} from '../../../services/game-window.service';
 import {GamePlaceholderService} from '../../../services/game-placeholder.service';
 import {FormsModule} from '@angular/forms';
+import {TeamSetup} from '../team-setup/team-setup';
+import {IngameScores} from '../ingame-scores/ingame-scores';
+import {OverallScores} from '../overall-scores/overall-scores';
 
 export enum State {
 
@@ -14,7 +17,10 @@ export enum State {
   selector: 'app-play-page',
   imports: [
     GameContainer,
-    FormsModule
+    FormsModule,
+    TeamSetup,
+    IngameScores,
+    OverallScores
   ],
   templateUrl: './play-page.html',
   styleUrl: './play-page.scss',
