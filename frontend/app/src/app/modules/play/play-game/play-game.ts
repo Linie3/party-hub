@@ -9,6 +9,7 @@ import {TeamSetup} from './components/team-setup/team-setup';
 import {IngameScores} from './components/ingame-scores/ingame-scores';
 import {OverallScores} from './components/overall-scores/overall-scores';
 import {InputDevicesStorage} from '../services/input-devices-storage';
+import {MatSlideToggle} from '@angular/material/slide-toggle';
 
 export enum State {
 
@@ -21,7 +22,8 @@ export enum State {
     FormsModule,
     TeamSetup,
     IngameScores,
-    OverallScores
+    OverallScores,
+    MatSlideToggle
   ],
   templateUrl: './play-game.html',
   styleUrl: './play-game.scss',
