@@ -9,7 +9,7 @@ type Team = {
 @Injectable({
   providedIn: 'root'
 })
-export class Teams {
+export class TeamsService {
   private storageService = inject(StorageService)
 
   constructor() {

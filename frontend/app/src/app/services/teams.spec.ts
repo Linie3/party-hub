@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Teams } from './teams';
+import { TeamsService } from './teams.service';
 
 describe('Teams', () => {
-  let service: Teams;
+  let service: TeamsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Teams);
+    service = TestBed.inject(TeamsService);
   });
 
   it('should be created', () => {

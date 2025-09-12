@@ -1,6 +1,6 @@
 import {Component, ElementRef, inject, signal, ViewChild} from '@angular/core';
 import {GameContainer} from "../game-container/game-container";
-import {Teams} from '../../../services/teams';
+import {TeamsService} from '../../../services/teams.service';
 import {GamePageState, GamePageStateService} from '../../../services/game-page-state.service';
 import {GameWindowService} from '../../../services/game-window.service';
 import {GamePlaceholderService} from '../../../services/game-placeholder.service';
@@ -25,7 +25,7 @@ export enum State {
   ]
 })
 export class PlayPage {
-  teamTracker = inject(Teams)
+  teamTracker = inject(TeamsService)
   submit(event : Event) {
     let newTeams = Object.assign({}, this.teamTracker.getTeams())
     newTeams[0].score += 1

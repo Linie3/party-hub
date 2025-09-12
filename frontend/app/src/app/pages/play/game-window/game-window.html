@@ -1,1 +1,1 @@
-<iframe [src]="safeGameUrl()"></iframe>
+<iframe #iframe [src]="gameUrl() | gameUrlSanitization" (load)="onLoad()"></iframe>

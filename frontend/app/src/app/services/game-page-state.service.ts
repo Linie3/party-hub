@@ -68,7 +68,7 @@ export class GamePageStateService {
           break
         case GamePageState.Playing:
           gameWindowService.gameWindowState.next({
-            gameWindowState: this.playTypeState.value == PlayTypeState.Test ? GameWindowState.TestPlay : GameWindowState.Play,
+            gameWindowState: this.playTypeState.value == PlayTypeState.Test ? GameWindowState.Test : GameWindowState.Play,
             data: this.playTypeState.value == PlayTypeState.Test ? {} : {}
           })
           gamePlaceholderService.gamePlaceholderState.next({

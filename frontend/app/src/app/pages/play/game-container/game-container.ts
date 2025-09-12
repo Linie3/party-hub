@@ -39,7 +39,7 @@ export class GameContainer {
           break
         case GameWindowState.Load:
         case GameWindowState.Play:
-        case GameWindowState.TestPlay:
+        case GameWindowState.Test:
           this.gameHidden = false
           break
       }
