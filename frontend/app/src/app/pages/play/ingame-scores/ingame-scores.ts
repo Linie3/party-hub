@@ -10,13 +10,9 @@ import {GamePageState, GamePageStateService} from '../../../services/game-page-s
 })
 export class IngameScores {
 
-  gameWindowService : GameWindowService
-  gamePageStateService : GamePageStateService
   @ViewChild('ingame_scores') ingameScores !: ElementRef;
 
-  constructor(gameWindowService : GameWindowService, gamePageStateService : GamePageStateService) {
-    this.gameWindowService = gameWindowService
-    this.gamePageStateService = gamePageStateService
+  constructor(protected gameWindowService : GameWindowService, protected gamePageStateService : GamePageStateService) {
 
     gamePageStateService.gamePageState.subscribe(value => {
       switch (value) {
@@ -25,9 +21,7 @@ export class IngameScores {
       }
     })
 
-    console.log('Initiating!')
     gameWindowService.channelFromGame.subscribe(value => {
-      console.log('Using: ' + JSON.stringify(value))
       if (value.type == FromGameMessageType.IngameScoresUpdate && gamePageStateService.gamePageState.getValue() == GamePageState.Playing) {
         this.ingameScores.nativeElement.textContent =  'Scores: ' + (JSON.stringify(value.data))
       }

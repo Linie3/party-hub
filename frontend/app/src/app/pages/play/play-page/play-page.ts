@@ -31,25 +31,22 @@ export enum State {
   ]
 })
 export class PlayPage {
-  teamTracker = inject(TeamsService)
-  submit(event : Event) {
-    let newTeams = Object.assign({}, this.teamTracker.getTeams())
-    newTeams[0].score += 1
-    this.teamTracker.setTeams(newTeams)
-  }
 
-  gamePageStateService : GamePageStateService
-
-  constructor(gamePageStateService : GamePageStateService) {
-    this.gamePageStateService = gamePageStateService
-  }
-
-  // Debug Options
-
+  // Template variables
   protected readonly JSON = JSON;
   protected readonly Object = Object;
-  protected readonly GamePageStateService = GamePageStateService;
   protected readonly GamePageState = GamePageState;
+
+  constructor(protected gamePageStateService : GamePageStateService, protected teamsService : TeamsService) {
+  }
+
+  // Debug button events
+  submit(event : Event) {
+    let newTeams = Object.assign({}, this.teamsService.getTeams())
+    newTeams[0].score += 1
+    this.teamsService.setTeams(newTeams)
+  }
+
   selectValue : String = '';
   onSelectChange() {
     this.gamePageStateService.gamePageState.next(GamePageState[this.selectValue as keyof typeof GamePageState])

@@ -15,13 +15,11 @@ import {GameWindowService, GameWindowState} from '../../../services/game-window.
 })
 export class GameContainer {
   gameId = input('');
-  gameHidden: any;
-  placeholderHidden: any;
+  gameHidden = true;
+  placeholderHidden = true;
 
-  constructor(gamePlaceholderService : GamePlaceholderService, gameWindowService : GameWindowService) {
+  constructor(protected gamePlaceholderService : GamePlaceholderService, protected gameWindowService : GameWindowService) {
 
-    this.gamePlaceholderService = gamePlaceholderService
-    this.gameWindowService = gameWindowService
     gamePlaceholderService.gamePlaceholderState.subscribe(value => {
       switch (value.gamePlaceholderState) {
         case GamePlaceholderState.Hidden:
@@ -32,6 +30,7 @@ export class GameContainer {
           break
       }
     })
+
     gameWindowService.gameWindowState.subscribe(value => {
       switch (value.gameWindowState) {
         case GameWindowState.Unloaded:
@@ -46,8 +45,5 @@ export class GameContainer {
     })
 
   }
-
-  gameWindowService : GameWindowService
-  gamePlaceholderService : GamePlaceholderService
 
 }

@@ -10,7 +10,7 @@
   <app-team-setup>
 
   </app-team-setup>
-  <p id="displaying">{{ "Scores: " + JSON.stringify(teamTracker.teams()) }}</p>
+  <p id="displaying">{{ "Scores: " + JSON.stringify(teamsService.teams()) }}</p>
   <button type="button" (click)="submit($event);">Increment Score</button>
   <div style="display: flex">
     <select type="select" [(ngModel)]="selectValue" (change)="onSelectChange()">

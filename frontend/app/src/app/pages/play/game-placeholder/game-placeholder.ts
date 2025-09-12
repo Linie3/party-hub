@@ -9,9 +9,8 @@ import {GamePlaceholderService, GamePlaceholderState} from '../../../services/ga
 })
 export class GamePlaceholder {
 
-  constructor(gamePlaceholderService : GamePlaceholderService) {
+  constructor(protected gamePlaceholderService : GamePlaceholderService) {
 
-    this.gamePlaceholderService = gamePlaceholderService
     gamePlaceholderService.gamePlaceholderState.subscribe(value => {
       switch (value.gamePlaceholderState) {
         case GamePlaceholderState.Hidden:
@@ -23,6 +22,5 @@ export class GamePlaceholder {
     })
   }
 
-  gamePlaceholderService : GamePlaceholderService
   text = 'w4zw4z'
 }
