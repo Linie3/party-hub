@@ -1,5 +1,5 @@
 import {effect, inject, Injectable, signal} from '@angular/core';
-import {StorageChange, StorageGetItem, StorageService} from '../../../core/services/storage-service';
+import {StorageChange, StorageGetItem, Storage} from '../../../core/services/storage';
 
 type Team = {
   name : string;
@@ -8,10 +8,10 @@ type Team = {
 
 @Injectable()
 export class TeamsStorage {
-  private storageService = inject(StorageService)
+  private storageService = inject(Storage)
 
   constructor() {
-    StorageService.storageChange$.subscribe(value => {if (value.key == 'teams') {
+    Storage.storageChange$.subscribe(value => {if (value.key == 'teams') {
       this.teams.set(JSON.parse(value.value))
     }})
   }

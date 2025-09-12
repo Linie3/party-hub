@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { StorageService } from './storage-service';
+import { Storage } from './storage';
 
 describe('StorageService', () => {
-  let service: StorageService;
+  let service: Storage;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(StorageService);
+    service = TestBed.inject(Storage);
   });
 
   it('should be created', () => {

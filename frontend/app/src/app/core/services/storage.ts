@@ -13,14 +13,14 @@ export interface StorageGetItem {
 }
 
 @Injectable({ providedIn: "root" })
-export class StorageService {
+export class Storage {
   public static storageChange$: ReplaySubject<StorageChange> = new ReplaySubject();
 
   constructor() {}
 
   public setStorageItem(change: StorageChange): void {
     window[change.storageArea].setItem(change.key, change.value);
-    StorageService.storageChange$.next(change);
+    Storage.storageChange$.next(change);
   }
 
   public getStorageItem(getItem: StorageGetItem) {
