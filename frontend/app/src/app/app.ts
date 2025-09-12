@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import {GameContainer} from './pages/play/game-container/game-container';
-import {PlayPage} from './pages/play/play-page/play-page';
+import {GameContainer} from './modules/play/play-game/components/game-container/game-container';
+import {PlayGame} from './modules/play/play-game/play-game';
 
 @Component({
   selector: 'app-root',

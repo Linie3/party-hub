@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
-import {PlayPage} from './pages/play/play-page/play-page';
+import {PlayGame} from './modules/play/play-game/play-game';
 
 export const routes: Routes = [
   {
     path: 'play',
-    component: PlayPage
+    component: PlayGame
   }
 ];
